@@ -1,6 +1,6 @@
 {
   "name": "@consenttheater/website",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "ConsentTheater — open-source tracker lookup and project site. Built on Astro + Cloudflare Workers, powered by @consenttheater/playbill.",
   "type": "module",
   "private": true,
@@ -34,7 +34,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.6",
-    "@consenttheater/playbill": "^0.10.0",
+    "@consenttheater/playbill": "^0.11.0",
     "@freshjuice/astro-webmcp": "^1.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "@zachleat/table-saw": "^1.1.1",
