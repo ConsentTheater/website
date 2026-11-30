@@ -16,6 +16,11 @@ for (const [path, current] of [[base, 'Countries and territories'], [`${base}bra
   assert.equal(trail.querySelector('[aria-current="page"]').textContent.trim(), current, path);
   if (current === 'California') assert.ok(trail.querySelector(`a[href="${base}united-states/"]`));
   assert.ok(page.querySelector('main header p.uppercase + h1'), path);
+  for (const link of Array.from(page.querySelectorAll('main article a[href]'))) {
+    const external = new URL(link.href, 'https://consenttheater.org').origin !== 'https://consenttheater.org';
+    assert.equal(link.getAttribute('target') === '_blank', external, link.href);
+    if (external) for (const rel of ['external', 'noopener']) assert.ok(link.rel.split(/\s+/).includes(rel), link.href);
+  }
 }
 const rows = Array.from(index.querySelectorAll('[data-place]'));
 assert.equal(rows.length, 301, '249 ISO countries/areas, Kosovo, 50 states and DC');
