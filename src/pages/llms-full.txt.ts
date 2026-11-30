@@ -96,6 +96,7 @@ export const GET: APIRoute = async ({ site }) => {
   );
   lines.push('');
   const projectPages: Array<[string, string]> = [
+    ['Privacy laws by country and US state', '/law/countries.md'],
     ['About', '/about.md'],
     ['Methodology', '/methodology.md'],
     ['Privacy policy', '/privacy.md'],

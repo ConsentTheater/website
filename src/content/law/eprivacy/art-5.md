@@ -25,7 +25,7 @@ Both exemptions are read narrowly by EU regulators. "Strictly necessary" does no
 
 The "consent" required by Article 5(3) is the GDPR's definition of consent — see [Article 7](/law/gdpr/art-7/). The two regulations are stitched together: ePrivacy says *you need consent*, GDPR says *this is what consent looks like*.
 
-**UK:** The UK transposed ePrivacy via PECR (SI 2003/2426). **Regulation 6 of PECR** carries the same prior-consent requirement and the same "strictly necessary" exemption for cookies and similar technologies. See the [UK mapping page](/law/uk-gdpr-and-pecr/).
+**UK:** PECR regulation 6 requires prior informed consent for device storage or access unless a Schedule A1 exception applies. UK exceptions include limited uses for service statistics and site appearance or functionality; both require a clear explanation and a simple, free way to object. See the [UK mapping page](/law/uk-gdpr-and-pecr/).
 
 ## How we use this on consenttheater.org
 

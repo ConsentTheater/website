@@ -1,0 +1,66 @@
+---
+import { type Place } from '@/data/law/directory';
+interface Props { places: Place[] }
+const { places } = Astro.props;
+const regions = [...new Set(places.map(p => p.region))].sort();
+const topics = [...new Set(places.map(p => p.note.topic))].sort();
+---
+<div data-law-directory>
+  <div data-controls data-llms-ignore hidden class="mb-4 grid gap-3 sm:grid-cols-3">
+    <label class="text-sm font-semibold">Search by place or law
+      <input type="search" class="mt-1 block w-full border border-border bg-background px-3 py-2 text-base font-normal" placeholder={regions.length > 1 ? 'e.g. Brazil, California or CCPA' : 'e.g. Virginia or CCPA'} />
+    </label>
+    {regions.length > 1 && <label class="text-sm font-semibold">Region
+      <select name="region" class="mt-1 block w-full border border-border bg-background px-3 py-2 text-base font-normal">
+        <option value="">All regions</option>
+        {regions.map(region => <option value={region}>{region}</option>)}
+      </select>
+    </label>}
+    {topics.length > 1 && <label class="text-sm font-semibold">Topic
+      <select name="topic" class="mt-1 block w-full border border-border bg-background px-3 py-2 text-base font-normal">
+        <option value="">All topics</option>
+        {topics.map(topic => <option value={topic}>{topic}</option>)}
+      </select>
+    </label>}
+  </div>
+  <p role="status" aria-live="polite" class="mb-4 text-sm text-muted-foreground"></p>
+  {regions.map(region => <section data-region={region} class="mb-6">
+    {regions.length > 1 && <h2 class="mb-2 font-display text-lg font-bold tracking-tight">{region}</h2>}
+    <ul class="grid gap-x-5 sm:grid-cols-2">
+      {places.filter(p => p.region === region).map(p => <li id={p.code} data-topic={p.note.topic} data-place={`${p.name} ${p.code} ${p.aliases} ${p.note.title} ${p.note.sources.map(s => s.label).join(' ')}`} class="border-t border-border py-2 text-sm">
+        <a class="link font-semibold" href={p.href}>{p.name}</a>
+        <span class="block text-muted-foreground">{p.note.title}</span>
+      </li>)}
+    </ul>
+  </section>)}
+</div>
+<script is:inline data-law-filter>
+  for (const directory of Array.from(document.querySelectorAll('[data-law-directory]'))) {
+    const controls = directory.querySelector('[data-controls]');
+    const input = controls.querySelector('input');
+    const region = controls.querySelector('[name=region]');
+    const topic = controls.querySelector('[name=topic]');
+    const status = directory.querySelector('[role=status]');
+    const groups = Array.from(directory.querySelectorAll('[data-region]'));
+    const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’']/g, '');
+    function filter() {
+      const words = normalize(input.value.trim()).split(/\s+/);
+      let total = 0;
+      for (const group of groups) {
+        let count = 0;
+        for (const row of Array.from(group.querySelectorAll('[data-place]'))) {
+          const show = (!region?.value || region.value === group.getAttribute('data-region')) && (!topic?.value || topic.value === row.getAttribute('data-topic')) && words.every(word => normalize(row.getAttribute('data-place')).includes(word));
+          row.hidden = !show;
+          if (show) count++;
+        }
+        group.hidden = !count;
+        total += count;
+      }
+      status.textContent = total ? `${total} ${total === 1 ? 'place' : 'places'}` : 'No matches. Try another name or clear a filter.';
+    }
+    input.addEventListener('input', filter);
+    controls.addEventListener('change', filter);
+    controls.hidden = false;
+    filter();
+  }
+</script>

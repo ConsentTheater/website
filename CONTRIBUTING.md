@@ -25,6 +25,12 @@ Thanks for considering a contribution. This is a small project — the process i
 - Tracker data corrections — those go in the [playbill](https://codeberg.org/ConsentTheater/playbill) repository, not here.
 - New features — open an issue first. This is a non-commercial project; we add features that fit the mission, not every good idea.
 
+## Country and state law notes
+
+For a country or US state law note, edit `src/data/law/notes.json`. Use the place code from `places.json`, explain one specific rule in your own words, and link to the statute or the regulator's guidance. Choose a topic for the note, not the whole jurisdiction, and record the date you checked it. Distinguish a rule about cookies from a general privacy right, and a proposed law from one in force. Leave unverified rules out. After building, run `node scripts/check-law-directory.mjs`.
+
+`npm run build` checks outgoing links in every generated HTML page. A 404 or 410 prints a warning with the URL and a page that links to it. A blocked request or timeout is listed as unverified. Neither stops the build. To recheck the existing build, run `npm run postbuild`.
+
 ## What we don't accept
 
 - Third-party scripts, analytics, external fonts, or anything that phones home.

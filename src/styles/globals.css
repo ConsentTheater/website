@@ -236,11 +236,9 @@
   }
   .prose-ct a:hover { text-decoration-color: hsl(var(--link)); }
 
-  /* External-link affordance — north-east arrow appended to any link that
-     points off-site. Build-time rehype-external-links also adds target=_blank
-     and rel=noopener. The arrow is decorative; the target/rel are functional. */
-  .prose-ct a[href^="http"]::after {
+  a[target="_blank"][href^="http"]::after {
     content: '↗';
+    content: '↗' / ' (opens in a new tab)';
     display: inline-block;
     margin-left: 0.15em;
     font-size: 0.78em;
@@ -251,7 +249,7 @@
     position: relative;
     top: -0.5em;
   }
-  .prose-ct a[href^="http"]:hover::after { opacity: 1; }
+  a[target="_blank"][href^="http"]:hover::after { opacity: 1; }
   .prose-ct strong { font-weight: 600; color: hsl(var(--foreground)); }
   .prose-ct em { font-style: italic; }
   .prose-ct code {

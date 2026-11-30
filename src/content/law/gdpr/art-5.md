@@ -25,7 +25,7 @@ Article 5 is the rulebook every other GDPR rule references back to. Six principl
 
 The accountability principle in 5(2) is the one that turns the others into operating requirements: it isn't enough to *do* the right thing, you have to be able to *prove* you did. Logs, records, documented decisions, DPIA outputs.
 
-**UK:** Article 5 of the [UK GDPR](/law/uk-gdpr-and-pecr/) mirrors the EU text — same six principles plus accountability — and is enforced by the ICO. See the mapping page for the full picture.
+**UK:** Article 5 of the [UK GDPR](/law/uk-gdpr-and-pecr/) also sets out six principles and requires controllers to demonstrate compliance. Its storage limitation rule refers to Article 84B rather than EU Article 89(1).
 
 ## How we use this on consenttheater.org
 

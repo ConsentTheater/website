@@ -26,12 +26,12 @@ But **erasure is not absolute**. Article 17(3) lists exceptions where the right 
 
 The research / archiving exception is the one that allows the Internet Archive, academic GDPR-research datasets, and the planned ConsentTheater snapshots dataset to maintain historical records even when an erasure request would otherwise apply. It is conditional, not unlimited — see Article 89.
 
-**UK:** Article 17 of the [UK GDPR](/law/uk-gdpr-and-pecr/) mirrors the EU text — same grounds, same exceptions including 17(3)(d) for archiving and research. The ICO publishes plain-language guidance on the right.
+**UK:** Article 17(3)(d) of the [UK GDPR](/law/uk-gdpr-and-pecr/) now refers to Article 84B. The exception applies only to the extent processing is necessary and erasure would be likely to prevent or seriously impair the archiving, research or statistical purpose.
 
 ## How we use this on consenttheater.org
 
 - The website's [privacy policy](/privacy/) describes how we handle the limited request metadata our infrastructure provider sees.
-- For the planned snapshots dataset (see the [server repository](https://codeberg.org/ConsentTheater/server)), Article 17(3)(d) and Article 89(1) are the legal anchor for keeping historical observations in append-only git history while still honouring legitimate takedown requests for active scanning.
+- For the planned snapshots dataset, Article 17(3)(d) and Article 89(1) are the legal anchor for keeping historical observations in append-only git history while still honouring legitimate takedown requests for active scanning.
 
 ## Original text
 

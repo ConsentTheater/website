@@ -1,105 +1,70 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import LawPageHeader from '@/components/LawPageHeader.astro';
 
-const updated = '2026-04-25';
-
-const ICO_HUB = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/';
-const ICO_CONSENT = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/';
-const ICO_LAWFUL_BASIS = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/';
-const ICO_ERASURE = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/';
-const ICO_ONLINE_TRACKING = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/online-tracking/';
-const ICO_PECR_COOKIES = 'https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/';
-const DPA_2018 = 'https://www.legislation.gov.uk/ukpga/2018/12/contents/enacted';
-const PECR_2003 = 'https://www.legislation.gov.uk/uksi/2003/2426/contents/made';
+const updated = '2026-11-29';
+const ukGdpr = 'https://www.legislation.gov.uk/eur/2016/679/article/';
+const pecr = 'https://www.legislation.gov.uk/uksi/2003/2426';
 
 const articleMap = [
   {
     eu: { href: '/law/gdpr/art-5/', label: 'GDPR Art. 5', title: 'Principles relating to processing of personal data' },
-    uk: { label: 'UK GDPR Art. 5', note: 'Same six principles plus accountability. Identical text.' }
+    uk: { href: ukGdpr + '5', label: 'UK GDPR Art. 5', note: 'Controllers must follow six processing principles and be able to show that they do. The UK storage limitation rule refers to Article 84B.' }
   },
   {
     eu: { href: '/law/gdpr/art-6/', label: 'GDPR Art. 6', title: 'Lawfulness of processing' },
-    uk: { label: 'UK GDPR Art. 6', note: 'Same six lawful bases. The ICO interprets legitimate interests under 6(1)(f) similarly to most EU authorities — narrow for ad-tech, generous for genuine functional needs.' }
+    uk: { href: ukGdpr + '6', label: 'UK GDPR Art. 6', note: 'The UK has seven lawful bases: consent, contract, legal obligation, vital interests, public task, recognised legitimate interest and legitimate interests. The additional basis, Article 6(1)(ea), applies only if the processing meets a condition in Annex 1.' }
   },
   {
     eu: { href: '/law/gdpr/art-7/', label: 'GDPR Art. 7', title: 'Conditions for consent' },
-    uk: { label: 'UK GDPR Art. 7', note: 'Identical conditions. The ICO has been particularly active on dark-pattern banners — its 2023–2024 statements explicitly target sites where Reject is harder than Accept.' }
+    uk: { href: ukGdpr + '7', label: 'UK GDPR Art. 7', note: 'A controller relying on consent must be able to demonstrate it. Withdrawing consent must be as easy as giving it.' }
   },
   {
     eu: { href: '/law/gdpr/art-17/', label: 'GDPR Art. 17', title: 'Right to erasure' },
-    uk: { label: 'UK GDPR Art. 17', note: 'Same grounds, same exceptions, including Art. 17(3)(d) for archiving / research processing.' }
+    uk: { href: ukGdpr + '17', label: 'UK GDPR Art. 17', note: 'The research and archiving exception in Article 17(3)(d) refers to Article 84B. It applies only where erasure would be likely to prevent or seriously impair the work and the processing is necessary.' }
   },
   {
     eu: { href: '/law/gdpr/art-89/', label: 'GDPR Art. 89', title: 'Safeguards for archiving / research / statistics' },
-    uk: { label: 'UK GDPR Art. 89', note: 'Identical safeguards regime. Schedule 2 of the DPA 2018 makes corresponding domestic-law derogations.' }
+    uk: { href: 'https://www.legislation.gov.uk/ukpga/2025/18/section/86', label: 'UK GDPR Arts. 84A–84D', note: 'The UK removed Article 89. Article 84B now requires safeguards for scientific or historical research, public-interest archiving and statistics. Article 84C requires measures to minimise personal data.' }
   },
   {
     eu: { href: '/law/eprivacy/art-5/', label: 'ePrivacy Directive Art. 5(3)', title: 'Confidentiality of the communications' },
-    uk: { label: 'PECR Reg. 6', note: 'The UK transposed ePrivacy via PECR (SI 2003/2426). Regulation 6 carries the same prior-consent requirement and the same "strictly necessary" exemption.' }
+    uk: { href: pecr + '/regulation/6', label: 'PECR Reg. 6', note: 'Storing or accessing information on a device requires prior informed consent unless a Schedule A1 exception applies. Access includes collecting or monitoring information the device emits automatically.' }
+  },
+  {
+    eu: { href: '/law/eprivacy/art-13/', label: 'ePrivacy Directive Art. 13', title: 'Unsolicited communications' },
+    uk: { href: pecr + '/regulation/22', label: 'PECR Reg. 22', note: 'Unsolicited marketing emails and texts to individual subscribers need prior consent unless the sender meets the conditions for the products and services or charity soft opt-in. Separate rules cover automated calls (regulation 19) and live calls (regulation 21).' }
   }
 ];
 ---
 <Layout
   title="UK GDPR & PECR — Law references — ConsentTheater"
-  description="How the UK GDPR and PECR map onto the EU GDPR and ePrivacy Directive articles ConsentTheater cites. Substantively identical, regulated by the ICO, with stable links to the canonical UK legislation."
+  description="Compare EU and UK rules on cookies, lawful bases, consent and research, with links to current UK legislation and ICO guidance."
   markdownUrl="/law/uk-gdpr-and-pecr.md"
 >
   <section class="mx-auto w-full max-w-3xl px-6 pt-10 pb-12">
-    <nav class="mb-4 text-[11px] text-muted-foreground" aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-1">
-        <li>
-          <a href="/law/" class="link font-semibold uppercase tracking-wider">
-            Law references
-          </a>
-        </li>
-        <li aria-hidden="true" class="font-mono">/</li>
-        <li class="font-semibold uppercase tracking-wider">UK GDPR &amp; PECR</li>
-      </ol>
-    </nav>
-
-    <header class="mb-8">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-        Law references · United Kingdom
-      </p>
-      <h1 class="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-        UK GDPR and PECR — what changes after the channel
-      </h1>
+    <LawPageHeader crumbs={[{ name: 'Law references', path: '/law/' }, { name: 'UK GDPR & PECR' }]} eyebrow="Law references · United Kingdom" title="UK GDPR and PECR: a guide to the EU article references">
       <p class="mt-2 text-[11px] text-muted-foreground">
         Last updated <time datetime={updated} class="font-mono">{updated}</time>
       </p>
-    </header>
+    </LawPageHeader>
 
     <div class="space-y-10 text-sm leading-relaxed text-foreground/90">
 
       <section id="tldr">
-        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">In one paragraph</h2>
+        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">Which UK rule applies?</h2>
         <p>
-          When the United Kingdom left the European Union it took the GDPR with it. The
-          European text was retained in UK domestic law via the
-          <a href={DPA_2018} target="_blank" rel="noopener" class="link">Data Protection Act 2018</a>,
-          forming what is now called the <strong>UK GDPR</strong>. The articles
-          ConsentTheater cites — Art. 5, 6, 7, 17, 89 — exist in the UK GDPR with the
-          same numbers and substantively the same text. The cookie rule is in
-          <a href={PECR_2003} target="_blank" rel="noopener" class="link">PECR (SI 2003/2426)</a>,
-          Regulation 6, which transposed the ePrivacy Directive into UK law and
-          continues to apply. The regulator is the
-          <a href={ICO_HUB} target="_blank" rel="noopener" class="link">Information Commissioner's Office (ICO)</a>.
-        </p>
-        <p class="mt-3">
-          For the kind of observations ConsentTheater publishes — pre-consent tracker
-          requests, missing reject buttons, dark-pattern consent banners — the analysis
-          is the same on either side of the channel. We therefore reference the EU
-          versions on this site and treat the UK as covered by the same reasoning,
-          with ICO guidance as the authoritative national-level source.
+          The UK Privacy and Electronic Communications Regulations (PECR) govern when a site can
+          store or read information on a visitor’s device. If the site processes personal data,
+          it also needs a lawful basis under the UK GDPR. A lawful basis does not replace consent
+          where PECR requires it.
         </p>
       </section>
 
       <section id="mapping">
         <h2 class="mb-3 font-display text-lg font-bold tracking-tight">Article mapping</h2>
         <p class="mb-4 text-sm text-muted-foreground">
-          Each EU article we host on this site has a UK counterpart with effectively
-          identical text. The note column flags any practical divergence in
-          enforcement style.
+          The EU links open the articles in this library. The UK links open the corresponding legislation.
         </p>
         <div class="space-y-4">
           {articleMap.map((row) => (
@@ -117,7 +82,7 @@ const articleMap = [
                 <p class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                   UK
                 </p>
-                <p class="mt-1 font-display text-sm font-bold">{row.uk.label}</p>
+                <p class="mt-1 font-display text-sm font-bold"><a href={row.uk.href} class="link">{row.uk.label}</a></p>
                 <p class="mt-1 text-xs text-foreground/80">{row.uk.note}</p>
               </div>
             </div>
@@ -125,71 +90,37 @@ const articleMap = [
         </div>
       </section>
 
-      <section id="ico">
-        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">ICO guidance</h2>
+      <section id="divergence">
+        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">When can a UK site use cookies without consent?</h2>
         <p>
-          The ICO publishes plain-language guidance on the points that matter for our
-          observations. The links below are stable enough to cite and are the ones we
-          consult while maintaining the catalogue.
+          Under <a href={pecr + '/schedule/A1'} class="link">Schedule A1</a>, paragraph 2 allows storage or
+          access after the user or subscriber receives clear, comprehensive information about its purpose and consents.
+          Paragraphs 3–7 allow storage or access without consent in specific cases:
         </p>
         <ul class="mt-4 list-disc space-y-1.5 pl-6">
-          <li>
-            <a href={ICO_HUB} target="_blank" rel="noopener" class="link">UK GDPR guidance and resources</a> — top-level hub
-          </li>
-          <li>
-            <a href={ICO_LAWFUL_BASIS} target="_blank" rel="noopener" class="link">Lawful basis for processing</a> — the UK reading of Article 6
-          </li>
-          <li>
-            <a href={ICO_CONSENT} target="_blank" rel="noopener" class="link">Consent</a> — the UK reading of Article 7, including the practical conditions for "freely given"
-          </li>
-          <li>
-            <a href={ICO_ERASURE} target="_blank" rel="noopener" class="link">Right to erasure</a> — the UK reading of Article 17 and its exceptions
-          </li>
-          <li>
-            <a href={ICO_ONLINE_TRACKING} target="_blank" rel="noopener" class="link">Online tracking</a> — the ICO's framework for trackers, fingerprinting and similar techniques
-          </li>
-          <li>
-            <a href={ICO_PECR_COOKIES} target="_blank" rel="noopener" class="link">PECR — cookies and similar technologies</a> — the ICO's interpretation of Regulation 6
-          </li>
+          <li><strong>Transmission (3):</strong> the sole purpose is to transmit a communication over a network.</li>
+          <li><strong>Strict necessity (4):</strong> the storage or access is strictly necessary to provide an online service the user or subscriber requested.</li>
+          <li><strong>Statistics (5):</strong> the sole purpose is to measure use so the provider can improve its service or website. It may share the information only for help making those improvements. This exception excludes monitoring or collecting automatically emitted device information.</li>
+          <li><strong>Appearance or functionality (6):</strong> the sole purpose is to adapt the site to the user’s preferences or otherwise improve how it looks or works.</li>
+          <li><strong>Emergency assistance (7):</strong> the device has sent a request or signal that help is needed, and the sole purpose is to locate the person so help can reach them.</li>
         </ul>
+        <p class="mt-3">For both statistics and appearance or functionality, the provider must explain the purpose clearly and comprehensively, offer a simple, free way to object, and respect any objection.</p>
       </section>
 
-      <section id="divergence">
-        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">Where the UK and EU diverge in practice</h2>
-        <p>
-          The legislative text is essentially the same; enforcement style differs in a
-          few places worth noting:
-        </p>
-        <ul class="mt-3 list-disc space-y-2 pl-6">
-          <li>
-            <strong>The ICO has been more vocal on dark-pattern cookie banners</strong>
-            than most EU authorities, publishing direct call-outs and threatening
-            enforcement against sites where Reject takes more clicks than Accept.
-          </li>
-          <li>
-            <strong>UK adequacy with the EU is conditional</strong>. The European
-            Commission's adequacy decision for the UK is reviewed periodically; if it
-            lapsed, EU-to-UK personal-data transfers would need additional safeguards.
-            For our static-research data this is not a concern, but it shapes how UK
-            controllers approach EU-resident data subjects.
-          </li>
-          <li>
-            <strong>PECR predates UK GDPR.</strong> Regulation 6 has not been replaced
-            by a UK ePrivacy Regulation; the legacy directive transposition still
-            governs cookies on UK websites.
-          </li>
+      <section id="ico">
+        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">ICO guidance</h2>
+        <ul class="list-disc space-y-1.5 pl-6">
+          <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/" class="link">Cookie and device-access exceptions, with examples</a></li>
+          <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/recognised-legitimate-interest/" class="link">When recognised legitimate interest applies</a></li>
+          <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/the-research-provisions/what-are-the-ras-provisions/" class="link">Research, archiving and statistics provisions</a></li>
         </ul>
       </section>
 
       <section id="legislation">
-        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">Canonical UK legislation</h2>
+        <h2 class="mb-3 font-display text-lg font-bold tracking-tight">Related UK legislation</h2>
         <ul class="list-disc space-y-1.5 pl-6">
-          <li>
-            <a href={DPA_2018} target="_blank" rel="noopener" class="link">Data Protection Act 2018 (c. 12)</a> — the statute that retains the GDPR in UK law and adds national derogations
-          </li>
-          <li>
-            <a href={PECR_2003} target="_blank" rel="noopener" class="link">Privacy and Electronic Communications (EC Directive) Regulations 2003 (SI 2003/2426)</a> — the cookie / electronic-communications statute
-          </li>
+          <li><a href="https://www.legislation.gov.uk/ukpga/2018/12/schedule/2/part/6" class="link">Data Protection Act 2018, Schedule 2, Part 6</a>: conditional exemptions from specific rights for research, statistics and public-interest archiving.</li>
+          <li><a href="https://www.legislation.gov.uk/uksi/2026/82/regulation/2/made" class="link">Commencement of the Data (Use and Access) Act 2025 amendments</a>: the revised lawful bases, research provisions and device-access rules took effect on 5 February 2026.</li>
         </ul>
       </section>
 
