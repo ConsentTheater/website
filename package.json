@@ -19,6 +19,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/generate-playbill-version.mjs && node scripts/generate-og.mjs",
     "build": "astro check && astro build",
+    "postbuild": "node scripts/check-external-links.mjs",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
     "og": "node scripts/generate-og.mjs",

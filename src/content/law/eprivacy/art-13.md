@@ -24,7 +24,7 @@ One narrow exemption, 13(2): if you collected a customer's email address while s
 
 Also worth knowing: "email" here is defined broadly by Article 2(h) — any text, voice, sound or image message stored until collected. Regulators read that as covering SMS and newsletters. And because consent is involved, the GDPR's definition applies — see [Article 7](/law/gdpr/art-7/). Note also that the recipient's **country** decides the regime, not the sender's: opt-in is the default, but 13(3) lets Member States choose opt-out instead, so the strictness varies by member state.
 
-**UK:** PECR **regulation 22** carries the same prior-consent rule for marketing email, calls and texts to individuals, with the same existing-customer soft opt-in. See the [UK mapping page](/law/uk-gdpr-and-pecr/).
+**UK:** PECR regulation 22 covers unsolicited marketing emails and texts to individual subscribers. It requires prior consent unless the sender qualifies for the products and services or charity soft opt-in. Automated and live marketing calls have separate rules under regulations 19 and 21. See the [UK mapping page](/law/uk-gdpr-and-pecr/).
 
 ## How we use this on consenttheater.org
 

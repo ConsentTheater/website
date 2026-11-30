@@ -102,6 +102,7 @@ const STATIC_ROUTES = [
   { pathname: '/har-analyzer/', title: 'HAR Analyzer', subtitle: 'Parse HAR files locally in your browser — no upload, no server, no tracking.' },
   { pathname: '/handbook/', title: 'The Handbook', subtitle: 'Plain-language guides to GDPR, consent, tracking and rights.' },
   { pathname: '/law/', title: 'Law library', subtitle: 'GDPR, ePrivacy and UK PECR in plain English.' },
+  { pathname: '/law/countries/', title: 'Privacy and cookie laws', subtitle: 'Official sources by country, territory and US state.' },
   { pathname: '/privacy/', title: 'Privacy', subtitle: "What we don't collect — in detail." },
   { pathname: '/license/', title: 'License', subtitle: 'AGPL-3.0 — free, open, copyleft.' },
   { pathname: '/acknowledgements/', title: 'Acknowledgements', subtitle: 'The open-source projects this site stands on.' },

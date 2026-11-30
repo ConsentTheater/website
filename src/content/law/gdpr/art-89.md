@@ -28,11 +28,11 @@ What "appropriate safeguards" means in practice:
 
 Article 89 is the legal anchor for the Internet Archive, library digitisation programmes, academic datasets, and projects like the planned ConsentTheater snapshots archive. It does **not** give a free pass — derogations are conditional on the safeguards being demonstrably in place — but it permits historical records to survive an Article 17 erasure request when erasure would "render impossible or seriously impair" the achievement of the research/archiving goal.
 
-**UK:** Article 89 of the [UK GDPR](/law/uk-gdpr-and-pecr/) carries the same safeguards regime, and Schedule 2 of the Data Protection Act 2018 makes the corresponding domestic-law derogations.
+**UK:** The UK removed Article 89. Articles 84A–84D of the [UK GDPR](/law/uk-gdpr-and-pecr/) now cover research, public-interest archiving and statistics, with safeguards in Articles 84B and 84C. Schedule 2, Part 6 of the Data Protection Act 2018 sets conditions for exemptions from specific rights.
 
 ## How we use this on consenttheater.org
 
-- The append-only git history of the planned [snapshots dataset](https://codeberg.org/ConsentTheater/server) is justified under Article 89 in conjunction with [Article 17(3)(d)](/law/gdpr/art-17/) — historical scans remain in the chain because rewriting them would defeat the integrity of the research archive.
+- The append-only git history of the planned snapshots dataset is justified under Article 89 in conjunction with [Article 17(3)(d)](/law/gdpr/art-17/) — historical scans remain in the chain because rewriting them would defeat the integrity of the research archive.
 - Even with this anchor, our snapshots policy provides for cessation of *active* scanning on substantiated takedown requests, and for visible correction of any factually erroneous record. That is the kind of safeguard Article 89(1) requires.
 
 ## Original text

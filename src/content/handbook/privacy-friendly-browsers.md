@@ -96,7 +96,7 @@ battle-tested codebase than Zen's.
 ### Firefox + Total Cookie Protection
 
 The mainstream privacy-aware choice. Firefox's
-[Enhanced Tracking Protection](https://www.mozilla.org/en-US/firefox/features/block-content/)
+[Enhanced Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop)
 is on by default, and "Total Cookie Protection" — every site gets its
 own cookie jar, isolated from every other site — is a strong defence
 against cross-site tracking. Firefox 120+ added a built-in GPC toggle

@@ -26,7 +26,7 @@ Those six bases are:
 
 For tracking on the open web, only consent (Article 6(1)(a)) and legitimate interests (Article 6(1)(f)) realistically apply. Most ad-tech, retargeting and cross-site profiling falls outside any defensible legitimate-interest argument because the interference with the data subject is too significant and consent is the only sustainable basis. That is why *strict consent* trackers in our catalogue need explicit consent to be lawful.
 
-**UK:** Article 6 of the [UK GDPR](/law/uk-gdpr-and-pecr/) uses identical text and the same six lawful bases. The ICO interprets legitimate-interests under 6(1)(f) similarly to most EU authorities — narrow for ad-tech, generous for genuine functional needs.
+**UK:** Article 6 of the [UK GDPR](/law/uk-gdpr-and-pecr/) has seven lawful bases. The additional basis, recognised legitimate interest under Article 6(1)(ea), requires the processing to meet a condition in Annex 1. It does not replace consent where PECR requires it.
 
 ## How we use this on consenttheater.org
 

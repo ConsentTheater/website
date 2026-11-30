@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
 
   const projectPages: Array<[string, string, string]> = [
+    ['Privacy laws by country', '/law/countries.md', 'Country, territory and US state references with official sources.'],
     ['About', '/about.md', 'What ConsentTheater is, what it is not, and how the project is run.'],
     ['Methodology', '/methodology.md', 'How trackers are classified by category and consent burden under GDPR.'],
     ['Privacy policy', '/privacy.md', 'How the site itself handles visitor data. Short version: no analytics, no cookies, no trackers.'],

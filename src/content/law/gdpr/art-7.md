@@ -24,7 +24,7 @@ The four pillars of valid consent under Article 7:
 
 In practice, the EDPB and most national authorities have interpreted these conditions to mean that **cookie banners with a prominent "Accept" button and a hidden, multi-click "Reject" path are not free consent**, and the consent they collect is invalid.
 
-**UK:** Article 7 of the [UK GDPR](/law/uk-gdpr-and-pecr/) is identical. The ICO has been particularly active on dark-pattern banners — its 2023–2024 statements explicitly target sites where Reject takes more clicks than Accept.
+**UK:** Under Article 7 of the [UK GDPR](/law/uk-gdpr-and-pecr/), a controller relying on consent must be able to demonstrate it. Withdrawing consent must be as easy as giving it.
 
 ## How we use this on consenttheater.org
 

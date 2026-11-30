@@ -1,0 +1,35 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import LawDirectory from '@/components/LawDirectory.astro';
+import LawPageHeader from '@/components/LawPageHeader.astro';
+import { places, states, directory } from '@/data/law/directory';
+import { breadcrumbList } from '@/utils/schema';
+
+export function getStaticPaths() {
+  return places.map(place => ({ params: { place: place.slug }, props: { place } }));
+}
+const { place } = Astro.props;
+const { name, code, note, covenant, resource } = place;
+const us = `${directory}united-states/`;
+const title = note.title.startsWith(`${name} `) ? note.title : `${name}: ${note.title}`;
+const description = `${name}: ${note.summary.split(/(?<=[.!?])\s+/)[0]}`;
+const crumbs = [{ name: 'Law references', path: '/law/' }, { name: 'Countries and territories', path: directory }, ...(place.state ? [{ name: 'United States', path: us }] : []), { name }];
+---
+<Layout title={`${title} | ConsentTheater`} description={description} image="/og/law-countries.jpg" markdownUrl={`${directory}${place.slug}.md`} schema={[breadcrumbList(Astro.site!, crumbs)]}>
+  <article class="mx-auto w-full max-w-3xl px-6 pt-10 pb-12">
+    <LawPageHeader {crumbs} eyebrow={`${place.region} · ${note.topic}`} {title}>
+      <p class="mt-2 text-[11px] text-muted-foreground">Sources checked <time datetime={note.reviewed} class="font-mono">{note.reviewed}</time>.</p>
+    </LawPageHeader>
+    <p class="mt-4 text-sm leading-relaxed text-foreground/90">{note.summary}</p>
+    <h2 class="mt-6 font-display text-lg font-bold tracking-tight">Law and official guidance</h2>
+    <ul class="mt-2 list-disc space-y-2 pl-5 text-sm">{note.sources.map(source => <li><a href={source.url} class="link">{source.label}</a></li>)}</ul>
+
+    {code === 'US' && <section class="mt-8 border-t border-border pt-5"><h2 class="mb-3 font-display text-lg font-bold tracking-tight">Choose a state or the District of Columbia</h2><LawDirectory places={states} /></section>}
+    {code === 'GB' && <p class="mt-4 text-sm"><a class="link" href="/law/uk-gdpr-and-pecr/">UK GDPR and PECR article guide</a></p>}
+    {covenant && <section class="mt-6 border-t border-border pt-5">
+      <h2 class="font-display text-lg font-bold tracking-tight">International right to privacy</h2>
+      <p class="mt-2 text-sm leading-relaxed text-foreground/90">The <a class="link" href="https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=IV-4&amp;chapter=4&amp;clang=_en">UN treaty register</a> records {covenant.action} for {name} on <time datetime={covenant.date}>{covenant.date}</time>. {covenant.action === 'signature' && 'Signature is distinct from ratification. '}<a class="link" href="https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights">Article 17 of the Covenant on Civil and Political Rights</a> protects against arbitrary or unlawful interference with privacy and correspondence. It does not prescribe a cookie banner.</p>
+    </section>}
+    {resource && <p class="mt-5 text-sm"><a class="link" href={resource.url}>{resource.label}</a></p>}
+  </article>
+</Layout>
