@@ -236,20 +236,22 @@
   }
   .prose-ct a:hover { text-decoration-color: hsl(var(--link)); }
 
-  a[target="_blank"][href^="http"]::after {
-    content: '↗';
-    content: '↗' / ' (opens in a new tab)';
-    display: inline-block;
-    margin-left: 0.15em;
-    font-size: 0.78em;
-    vertical-align: 0.18em;
-    text-decoration: none;
-    color: currentColor;
-    opacity: 0.75;
-    position: relative;
-    top: -0.5em;
+  a[target="_blank"][href^="http"] {
+    &::after {
+      content: '' / ' (opens in a new tab)';
+      position: absolute;
+    }
+    &:not(footer a, :has([data-icon="arrow-up-right"]))::after {
+      position: static;
+      display: inline-block;
+      width: 0.85em;
+      height: 0.85em;
+      margin-inline-start: 0.1em;
+      vertical-align: 0.15em;
+      background-color: currentColor;
+      mask: url('../icons/arrow-up-right.svg') center / contain no-repeat;
+    }
   }
-  a[target="_blank"][href^="http"]:hover::after { opacity: 1; }
   .prose-ct strong { font-weight: 600; color: hsl(var(--foreground)); }
   .prose-ct em { font-style: italic; }
   .prose-ct code {
