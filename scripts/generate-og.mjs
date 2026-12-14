@@ -97,7 +97,7 @@ const STATIC_ROUTES = [
   { pathname: '/about/', title: 'About the project', subtitle: 'A non-commercial, open-source effort for tracker transparency.' },
   { pathname: '/methodology/', title: 'Methodology', subtitle: 'How we classify trackers and rate consent burden.' },
   { pathname: '/extension/', title: 'Browser extension', subtitle: 'See what a website is really up to — in plain language.' },
-  { pathname: '/extension/privacy/', title: 'Extension privacy', subtitle: 'Nothing leaves your browser — no servers, no telemetry, no analytics.' },
+  { pathname: '/extension/privacy/', title: 'Extension privacy', subtitle: 'What Live reads, what Test records and where your reports go.' },
   { pathname: '/mcp/', title: 'MCP server', subtitle: 'Connect AI agents to the Playbill — read-only, no API key.' },
   { pathname: '/har-analyzer/', title: 'HAR Analyzer', subtitle: 'Parse HAR files locally in your browser — no upload, no server, no tracking.' },
   { pathname: '/handbook/', title: 'The Handbook', subtitle: 'Plain-language guides to GDPR, consent, tracking and rights.' },

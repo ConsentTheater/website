@@ -20,8 +20,8 @@ const manualFirefoxZip = `${releasesUrl}/download/v${manualBuildVersion}/consent
 
 const features = [
   {
-    title: 'One-click clean-slate scan',
-    body: 'Wipes cookies, localStorage, sessionStorage, IndexedDB, cache and service workers for the origin, then reloads. Every scan starts from a true first visit.'
+    title: 'Test a site after clearing its data',
+    body: 'Test asks the browser to clear site data, then reloads the tab to record network traffic. It can sign you out.'
   },
   {
     title: 'Catches pre-consent tracking',
@@ -33,7 +33,7 @@ const features = [
   },
   {
     title: 'Live third-party inspector',
-    body: 'Always-on view of every cookie, every storage key, and every third-party host the current page contacts, bucketed by tracker company and consent burden.'
+    body: 'Open Live to see cookie names and values, storage previews and hosts contacted by the selected tab.'
   },
   {
     title: 'Observations, not verdicts',
@@ -41,7 +41,7 @@ const features = [
   },
   {
     title: 'PDF & HAR export',
-    body: 'One click saves a print-ready PDF report or a HAR 1.2 network trace of the entire scan. The HAR opens in DevTools, Charles or HTTPToolkit and carries Playbill classifications inline. A built-in sanitizer redacts cookies and tokens by default — turn it off for raw audit exports.'
+    body: 'PDF opens a printable report. HAR downloads the network trace from a Test. The default sanitizer redacts selected headers, but URLs and query values remain. Review the file before sharing it.'
   },
   {
     title: 'Reports in 5 languages',
@@ -49,12 +49,12 @@ const features = [
   },
   {
     title: 'Shareable report',
-    body: 'Copy a clean text summary, hand it to a friend, a support team, or (if you go that far) a regulator.'
+    body: 'Copy puts the report on your clipboard as JSON.'
   }
 ];
 
 const metaDescription =
-  'Free, open-source browser extension for Chrome and Firefox. See trackers, cookies and pre-consent data flows before you click Accept. Reports in 5 languages, HAR sanitizer, no telemetry, no accounts, nothing leaves your browser.';
+  'Inspect cookies, storage and contacted hosts in Chrome or Firefox. Run a Test to record network traffic locally, print a report or download a HAR.';
 
 const extensionSchema = softwareApplication(Astro.site!, {
   url: new URL(Astro.url.pathname, Astro.site).toString(),
@@ -234,21 +234,16 @@ const extensionSchema = softwareApplication(Astro.site!, {
         Privacy by design
       </p>
       <h2 id="privacy-callout" class="mt-1 font-display text-lg font-bold tracking-tight">
-        Nothing leaves your browser. Really.
+        Inspection runs in your browser
       </h2>
       <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-foreground/90">
-        <li>✅ No server, no accounts, no cloud sync, no telemetry.</li>
-        <li>✅ Zero outbound requests to ConsentTheater or any third party during normal use.</li>
-        <li>✅ The extension only looks at the tab where you opened the sidebar — other tabs and your regular browsing are never touched.</li>
-        <li>✅ The tracker catalogue is bundled at build time — no runtime fetch, no update ping.</li>
-        <li>✅ Scan results live only in the sidebar's memory and are cleared the moment you leave the tab or close the sidebar.</li>
+        <li>After the welcome screen, Live reads cookies and storage for the selected tab without starting a Test.</li>
+        <li>A Test keeps monitoring its tab after the first snapshot, even with the sidebar closed. Its raw network trace can stay in browser session storage.</li>
+        <li>The extension uses a bundled tracker catalogue. It does not upload results or send telemetry.</li>
       </ul>
       <p class="mt-4 text-xs text-muted-foreground">
-        Read the full, plain-language
-        <a href="/extension/privacy/" class="link font-mono">
-          extension privacy policy
-        </a>
-        — including exactly why each browser permission is needed.
+        Read the <a href="/extension/privacy/" class="link font-mono">extension privacy policy</a>
+        for details about storage, permissions and exports.
       </p>
     </aside>
 
@@ -320,30 +315,28 @@ const extensionSchema = softwareApplication(Astro.site!, {
     <section class="mb-12">
       <h2 class="mb-3 font-display text-xl font-bold tracking-tight">Why does it ask for so many permissions?</h2>
       <p class="mb-4 text-sm leading-relaxed text-foreground/90">
-        A privacy auditor has to be able to see what a website is doing — so a few browser
-        permissions are unavoidable. Every single one is narrowly scoped and only used for
-        the scan you explicitly trigger.
+        Live and Test use browser permissions for different purposes. Opening Live does not clear site data or start a network trace.
       </p>
       <dl class="space-y-2 text-sm leading-relaxed text-foreground/90">
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">cookies, browsingData</dt>
-          <dd class="text-muted-foreground">To read the origin's cookies and wipe them before the scan, so we measure what a real first visitor sees.</dd>
+          <dd class="text-muted-foreground">Read cookies for the selected site and hosts it contacted. Test and Clear also ask the browser to remove site data.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">webRequest, webNavigation</dt>
-          <dd class="text-muted-foreground">To catch every third-party request during the scan, especially the ones that happen before you touch the banner.</dd>
+          <dd class="text-muted-foreground">Count contacted hosts for Live, reset counts on navigation and record network traffic for a Test.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">content script</dt>
-          <dd class="text-muted-foreground">A static content script registered in the manifest detects the consent banner and resolves your Accept / Reject click. No dynamic script injection — the <code class="font-mono text-[11px]">scripting</code> permission was removed in v0.2.0.</dd>
+          <dd class="text-muted-foreground">Read page storage and resource hostnames for Live. During a Test, look for a consent banner and recognize clicks on its buttons.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">storage</dt>
-          <dd class="text-muted-foreground">To remember your UI preferences (theme, high-contrast, HAR sanitizer toggle). Nothing else is stored.</dd>
+          <dd class="text-muted-foreground">Save settings and your welcome-screen choice locally. Keep a Test network trace in browser session storage for export.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">&lt;all_urls&gt;</dt>
-          <dd class="text-muted-foreground">Required so the above APIs work on whichever site you choose to scan. Your normal browsing is never observed.</dd>
+          <dd class="text-muted-foreground">Allow inspection on the sites you choose. The extension keeps host counts for tabs open in Live or running a Test.</dd>
         </div>
       </dl>
       <p class="mt-4 text-xs text-muted-foreground">
