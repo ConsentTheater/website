@@ -319,8 +319,12 @@ const extensionSchema = softwareApplication(Astro.site!, {
       </p>
       <dl class="space-y-2 text-sm leading-relaxed text-foreground/90">
         <div class="border-l-2 border-border pl-4">
-          <dt class="font-mono text-xs font-semibold">cookies, browsingData</dt>
-          <dd class="text-muted-foreground">Live requests cookies for the site and hosts it contacted. The browser can also return cookies for other subdomains, which Live filters out. Test and Clear also ask the browser to remove site data.</dd>
+          <dt class="font-mono text-xs font-semibold">cookies</dt>
+          <dd class="text-muted-foreground">Live requests cookies for the site and hosts it contacted. The browser can also return cookies for other subdomains, which Live filters out. Clear and Firefox Test use this permission to remove site cookies.</dd>
+        </div>
+        <div class="border-l-2 border-border pl-4">
+          <dt class="font-mono text-xs font-semibold">browsingData</dt>
+          <dd class="text-muted-foreground">Chrome only. Test and Clear use it to remove local storage, IndexedDB, caches and service workers. Test also uses it to remove site cookies.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">webRequest, webNavigation</dt>

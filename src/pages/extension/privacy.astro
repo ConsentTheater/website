@@ -61,8 +61,9 @@ const issuesUrl = 'https://codeberg.org/ConsentTheater/extension/issues';
         <p>
           Test asks the browser to clear site data and reload the tab. Clear asks it to remove site data
           without starting a Test. Both can sign you out or erase unsaved work on the site. Opening Live
-          alone does not clear anything. Firefox can leave IndexedDB, caches and service workers in
-          place. Test warns when it can't confirm cleanup.
+          alone does not clear anything. On Firefox, both actions target site cookies in the selected
+          tab's cookie store and try to clear local and session storage in its top-level page. They
+          leave IndexedDB, caches and service workers untouched. Test warns that some site data may remain.
         </p>
         <p class="mt-3">
           During a Test, the extension looks for consent banners, reads their text and button labels,
@@ -123,7 +124,7 @@ const issuesUrl = 'https://codeberg.org/ConsentTheater/extension/issues';
             <tbody class="leading-relaxed">
               <tr class="border-b border-border/40 align-top">
                 <td class="py-2 pr-3 font-mono">cookies</td>
-                <td class="py-2 pr-3">Read cookies and refresh Live when they change. Record cookie activity during a Test. Clear uses this permission to remove site cookies.</td>
+                <td class="py-2 pr-3">Read cookies and refresh Live when they change. Record cookie activity during a Test. Clear and Firefox Test use this permission to remove site cookies.</td>
               </tr>
               <tr class="border-b border-border/40 align-top">
                 <td class="py-2 pr-3 font-mono">storage</td>
@@ -143,7 +144,7 @@ const issuesUrl = 'https://codeberg.org/ConsentTheater/extension/issues';
               </tr>
               <tr class="border-b border-border/40 align-top">
                 <td class="py-2 pr-3 font-mono">browsingData</td>
-                <td class="py-2 pr-3">Remove site data such as cookies, local storage, IndexedDB, caches and service workers when you choose Test or Clear.</td>
+                <td class="py-2 pr-3">Chrome only. Test and Clear use it to remove local storage, IndexedDB, caches and service workers. Test also uses it to remove site cookies.</td>
               </tr>
               <tr class="border-b border-border/40 align-top">
                 <td class="py-2 pr-3 font-mono">sidePanel (Chrome), sidebar_action (Firefox)</td>
