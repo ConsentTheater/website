@@ -39,9 +39,9 @@
     "@freshjuice/astro-webmcp": "^1.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "@zachleat/table-saw": "^1.1.1",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "class-variance-authority": "^0.7.1",
-    "hono": "^4.13.26",
+    "hono": "^4.13.27",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
@@ -55,7 +55,7 @@
     "gray-matter": "^4.0.3",
     "html-minifier-terser": "^7.2.0",
     "pa11y-ci": "^5.0.0",
-    "satori": "^0.64.3",
+    "satori": "^0.67.1",
     "satori-html": "^0.3.2",
     "sharp": "^0.35.6",
     "start-server-and-test": "^3.0.13",
