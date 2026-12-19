@@ -1,7 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 
-const updated = '2026-12-01';
+const updated = '2026-12-19';
 const extensionSourceUrl = 'https://codeberg.org/ConsentTheater/extension';
 const playbillUrl = 'https://codeberg.org/ConsentTheater/playbill';
 const changelogUrl = 'https://codeberg.org/ConsentTheater/extension/src/branch/main/CHANGELOG.md';
@@ -37,9 +37,10 @@ const issuesUrl = 'https://codeberg.org/ConsentTheater/extension/issues';
         <h2 class="mb-2 font-display text-lg font-bold tracking-tight">What Live reads</h2>
         <p>
           After you accept the welcome screen, Live opens on the selected tab. You do not need to click
-          Test. Live reads cookie names, values and attributes from that tab's cookie store for the site
-          and hosts the page contacted. This can include login cookies and third-party cookies that the
-          browser keeps separately for this site (partitioned cookies).
+          Test. Live asks the browser for cookie names, values and attributes for the site and hosts
+          it contacted. These can include login cookies and cookies the browser keeps separately for
+          this site (partitioned cookies). The browser can also return cookies for subdomains the page
+          never contacted. The extension filters those out before sending results to the sidebar.
         </p>
         <p class="mt-3">
           For localStorage and sessionStorage, Live reads each key and its full string value from the
@@ -60,7 +61,8 @@ const issuesUrl = 'https://codeberg.org/ConsentTheater/extension/issues';
         <p>
           Test asks the browser to clear site data and reload the tab. Clear asks it to remove site data
           without starting a Test. Both can sign you out or erase unsaved work on the site. Opening Live
-          alone does not clear anything.
+          alone does not clear anything. Firefox can leave IndexedDB, caches and service workers in
+          place. Test warns when it can't confirm cleanup.
         </p>
         <p class="mt-3">
           During a Test, the extension looks for consent banners, reads their text and button labels,

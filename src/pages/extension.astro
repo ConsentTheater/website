@@ -14,7 +14,7 @@ const firefoxAmoUrl = 'https://addons.mozilla.org/en-US/firefox/addon/consentthe
 const sourceUrl = 'https://codeberg.org/ConsentTheater/extension';
 const releasesUrl = 'https://codeberg.org/ConsentTheater/extension/releases';
 
-const manualBuildVersion = '0.11.0';
+const manualBuildVersion = '0.12.0';
 const manualChromeZip = `${releasesUrl}/download/v${manualBuildVersion}/consenttheater-chrome-v${manualBuildVersion}.zip`;
 const manualFirefoxZip = `${releasesUrl}/download/v${manualBuildVersion}/consenttheater-firefox-v${manualBuildVersion}.zip`;
 
@@ -211,13 +211,13 @@ const extensionSchema = softwareApplication(Astro.site!, {
         What's new
       </p>
       <h2 id="whats-new" class="mt-1 font-display text-lg font-bold tracking-tight">
-        Extension {manualBuildVersion} recognizes more consent cookies
+        Extension {manualBuildVersion}: Live cookie updates and safer site cleanup
       </h2>
       <p class="mt-3 text-sm leading-relaxed text-foreground/90">
-        With <a href="https://codeberg.org/ConsentTheater/playbill/releases/tag/v0.11.0" target="_blank" rel="noopener" class="link">Playbill 0.11.0</a>,
-        scans recognize more cookies that store consent choices for OneTrust, Usercentrics and WP Consent API.
-        Where scans previously identified only <code>AWSALBAPP-0</code>, they now identify all four cookies in that AWS load balancer family, up to <code>AWSALBAPP-3</code>.
-        The catalogue now covers 4,351 cookie signatures and 6,896 domains.
+        Live refreshes as cookies change. Clear stays on the selected site, and Test warns when it can't confirm cleanup.
+        HAR export checks that the capture belongs to the selected site.
+        The bundled <a href="https://codeberg.org/ConsentTheater/playbill/releases/tag/v0.12.0" target="_blank" rel="noopener" class="link">Playbill 0.12.0</a>
+        covers 9,523 cookie signatures and 7,849 domains.
       </p>
       <p class="mt-4 text-xs text-muted-foreground">
         <a href={`${releasesUrl}/tag/v${manualBuildVersion}`} target="_blank" rel="noopener" class="link">Extension {manualBuildVersion} release notes on Codeberg</a>
@@ -320,7 +320,7 @@ const extensionSchema = softwareApplication(Astro.site!, {
       <dl class="space-y-2 text-sm leading-relaxed text-foreground/90">
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">cookies, browsingData</dt>
-          <dd class="text-muted-foreground">Read cookies for the selected site and hosts it contacted. Test and Clear also ask the browser to remove site data.</dd>
+          <dd class="text-muted-foreground">Live requests cookies for the site and hosts it contacted. The browser can also return cookies for other subdomains, which Live filters out. Test and Clear also ask the browser to remove site data.</dd>
         </div>
         <div class="border-l-2 border-border pl-4">
           <dt class="font-mono text-xs font-semibold">webRequest, webNavigation</dt>
