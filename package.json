@@ -39,9 +39,9 @@
     "@freshjuice/astro-webmcp": "^1.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "@zachleat/table-saw": "^1.1.1",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "class-variance-authority": "^0.7.1",
-    "hono": "^4.13.27",
+    "hono": "^4.13.28",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
